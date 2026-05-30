@@ -1,15 +1,24 @@
 import math
 import config
 from langchain_groq import ChatGroq
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from ragas.metrics import answer_relevancy, faithfulness, context_precision
 from ragas.run_config import RunConfig
 from ragas.llms import LangchainLLMWrapper
+from ragas.embeddings import LangchainEmbeddingsWrapper
 from ragas import evaluate
 import datasets
 
 class RagasEvaluator:
     def __init__(self):
         self.llm = LangchainLLMWrapper(ChatGroq(model=config.GROQ_MODELS[0], temperature=0.0))
+        
+        embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+        self.ragas_embeddings = LangchainEmbeddingsWrapper(embeddings)
+        
+        answer_relevancy.embeddings = self.ragas_embeddings
+        context_precision.embeddings = self.ragas_embeddings
+        
         self.metrics = [answer_relevancy, faithfulness, context_precision]
         for metric in self.metrics:
             metric.llm = self.llm
