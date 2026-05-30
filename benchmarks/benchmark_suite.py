@@ -10,10 +10,18 @@ from evaluators.bertscore_evaluator import BertScoreEvaluator
 from evaluators.ragas_evaluator import RagasEvaluator
 from evaluators.custom_evaluator import CustomEvaluator
 from database.results_db import ResultsDB
+from tracing.langsmith_tracer import LangSmithTracer
 
 class BenchmarkSuite:
-    def __init__(self):
-        self.provider = GroqProvider()
+    def __init__(self, use_tracing: bool = True):
+        self.tracer = None
+        if use_tracing:
+            try:
+                self.tracer = LangSmithTracer()
+            except Exception as e:
+                print(f"Failed to initialize LangSmithTracer: {e}")
+                
+        self.provider = GroqProvider(tracer=self.tracer)
         self.rouge = RougeEvaluator()
         self.bertscore = BertScoreEvaluator()
         self.ragas = RagasEvaluator()
@@ -29,6 +37,15 @@ class BenchmarkSuite:
         questions_to_run = self.questions
         if question_ids:
             questions_to_run = [q for q in self.questions if q["id"] in question_ids]
+            
+        if self.tracer:
+            try:
+                self.tracer.start_run(
+                    run_name=f"benchmark-run-{run_id}", 
+                    metadata={"question_count": len(questions_to_run), "models": config.GROQ_MODELS}
+                )
+            except Exception as e:
+                print(f"Tracer start_run failed: {e}")
             
         for q in questions_to_run:
             q_id = q["id"]
@@ -76,10 +93,28 @@ class BenchmarkSuite:
                         "timestamp": datetime.datetime.utcnow().isoformat()
                     }
                     self.db.insert_result(row)
+                    
+                    if self.tracer and self.tracer.current_run_id:
+                        try:
+                            self.tracer.log_evaluation_result(
+                                run_id=self.tracer.current_run_id, 
+                                key="overall_score", 
+                                score=row.get("overall_score", 0.0), 
+                                comment=f"{model} | {q_id}"
+                            )
+                        except Exception as e:
+                            print(f"Tracer log_evaluation_result failed: {e}")
+                            
                     print(f"[{q_id}] {model} — done")
                 except Exception as e:
                     print(f"[{q_id}] {model} — error: {e}")
                     
+        if self.tracer:
+            try:
+                self.tracer.end_run(outputs={"total_rows": len(questions_to_run) * len(config.GROQ_MODELS)})
+            except Exception as e:
+                print(f"Tracer end_run failed: {e}")
+                
         return run_id
 
     def get_summary(self, run_id: str) -> pd.DataFrame:
