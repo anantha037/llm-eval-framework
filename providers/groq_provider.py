@@ -1,10 +1,16 @@
 import time
+import os
 from typing import List, Dict, Any
 from langchain_groq import ChatGroq
 import config
+from tracing.langsmith_tracer import LangSmithTracer
 
 class GroqProvider:
-    def __init__(self):
+    def __init__(self, tracer: LangSmithTracer = None):
+        self.tracer = None
+        if tracer:
+            self.set_tracer(tracer)
+            
         self.clients = {}
         for model in config.GROQ_MODELS:
             self.clients[model] = ChatGroq(
@@ -13,6 +19,12 @@ class GroqProvider:
                 max_tokens=config.MAX_TOKENS,
                 api_key=config.GROQ_API_KEY
             )
+
+    def set_tracer(self, tracer: LangSmithTracer):
+        self.tracer = tracer
+        os.environ["LANGCHAIN_TRACING_V2"] = "true"
+        os.environ["LANGCHAIN_API_KEY"] = config.LANGSMITH_API_KEY
+        os.environ["LANGCHAIN_PROJECT"] = config.LANGCHAIN_PROJECT
             
     def query_single(self, model_name: str, prompt: str) -> Dict[str, Any]:
         start_time = time.time()
