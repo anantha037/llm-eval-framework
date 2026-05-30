@@ -13,7 +13,7 @@ MLFLOW_TRACKING_URI = os.environ.get("MLFLOW_TRACKING_URI", "mlruns")
 
 # Hardcoded constants
 SQLITE_DB_PATH = "database/results.db"
-GROQ_MODELS = ["llama-3.3-70b-versatile", "mixtral-8x7b-32768", "gemma2-9b-it"]
+GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "qwen/qwen3-32b"]
 BENCHMARK_QUESTIONS_PATH = "benchmarks/questions.json"
 BERTSCORE_MODEL = "distilbert-base-uncased"
 MAX_TOKENS = 1024
