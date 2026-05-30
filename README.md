@@ -1,5 +1,5 @@
 # LLM Observability & Evaluation Framework
-![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi) ![LangSmith](https://img.shields.io/badge/LangSmith-000000?style=flat) ![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow) ![Groq](https://img.shields.io/badge/Groq-f55036?style=flat) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi) ![LangSmith](https://img.shields.io/badge/LangSmith-000000?style=flat) ![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow) ![Groq](https://img.shields.io/badge/Groq-f55036?style=flat) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker) ![Tests](https://github.com/anantha037/llm-eval-framework/actions/workflows/test.yml/badge.svg)
 
 A production-grade LLM evaluation and observability framework designed to systematically measure, trace, and compare the performance of top-tier Open Source models (LLaMA 3.3, LLaMA 3.1, Qwen3) running on Groq. By standardizing automated evaluation metrics—ranging from ROUGE and BERTScore to RAGAS and LLM-as-a-judge pipelines—this framework solves the critical problem of LLM regression and hallucination detection. It provides engineering teams with the tooling needed to guarantee AI quality before, during, and after deployment.
 
@@ -43,7 +43,7 @@ Questions JSON → BenchmarkSuite → GroqProvider → [LLaMA 3.3 | LLaMA 3.1 | 
 ## Project Structure
 
 ```text
-C:\Projects\llm-eval-framework\
+llm-eval-framework/
 ├── api/
 │   └── main.py                 # FastAPI application defining all REST endpoints
 ├── benchmarks/
