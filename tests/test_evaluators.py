@@ -4,76 +4,64 @@ import os
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from evaluators.rouge_evaluator import RougeEvaluator
-from evaluators.bertscore_evaluator import BertScoreEvaluator
-from evaluators.custom_evaluator import CustomEvaluator
 from evaluators.ragas_evaluator import RagasEvaluator
 
 class TestRougeEvaluator:
-    def setup_method(self):
-        self.evaluator = RougeEvaluator()
-
-    def test_identical_strings(self):
-        result = self.evaluator.evaluate("The quick brown fox", "The quick brown fox")
+    def test_identical_strings(self, rouge_evaluator):
+        result = rouge_evaluator.evaluate("The quick brown fox", "The quick brown fox")
         assert result["rouge1_f1"] == pytest.approx(1.0)
         assert result["rouge2_f1"] == pytest.approx(1.0)
         assert result["rougeL_f1"] == pytest.approx(1.0)
 
-    def test_completely_different_strings(self):
-        result = self.evaluator.evaluate("The quick brown fox", "A lazy dog")
+    def test_completely_different_strings(self, rouge_evaluator):
+        result = rouge_evaluator.evaluate("The quick brown fox", "A lazy dog")
         assert result["rouge1_f1"] == pytest.approx(0.0)
 
-    def test_evaluate_batch_length(self):
+    def test_evaluate_batch_length(self, rouge_evaluator):
         preds = ["Test one", "Test two"]
         refs = ["Test one", "Test two"]
-        results = self.evaluator.evaluate_batch(preds, refs)
+        results = rouge_evaluator.evaluate_batch(preds, refs)
         assert len(results) == 2
 
-    def test_evaluate_batch_mismatch(self):
+    def test_evaluate_batch_mismatch(self, rouge_evaluator):
         preds = ["Test one", "Test two"]
         refs = ["Test one"]
         with pytest.raises(ValueError):
-            self.evaluator.evaluate_batch(preds, refs)
+            rouge_evaluator.evaluate_batch(preds, refs)
 
 @pytest.mark.slow
 class TestBertScoreEvaluator:
-    def setup_method(self):
-        self.evaluator = BertScoreEvaluator()
-
-    def test_identical_strings(self):
-        result = self.evaluator.evaluate("The quick brown fox", "The quick brown fox")
+    def test_identical_strings(self, bert_evaluator):
+        result = bert_evaluator.evaluate("The quick brown fox", "The quick brown fox")
         assert result["bertscore_f1"] >= 0.99
 
-    def test_semantically_similar_strings(self):
-        result = self.evaluator.evaluate("The cat sat on the mat", "A cat was sitting on the mat")
+    def test_semantically_similar_strings(self, bert_evaluator):
+        result = bert_evaluator.evaluate("The cat sat on the mat", "A cat was sitting on the mat")
         assert result["bertscore_f1"] >= 0.85
 
-    def test_evaluate_batch_length(self):
+    def test_evaluate_batch_length(self, bert_evaluator):
         preds = ["Test one", "Test two"]
         refs = ["Test one", "Test two"]
-        results = self.evaluator.evaluate_batch(preds, refs)
+        results = bert_evaluator.evaluate_batch(preds, refs)
         assert len(results) == 2
 
 @pytest.mark.slow
 class TestCustomEvaluator:
-    def setup_method(self):
-        self.evaluator = CustomEvaluator()
-
-    def test_identical_strings(self):
-        result = self.evaluator.evaluate("What is 2+2?", "4", "4")
+    def test_identical_strings(self, custom_evaluator):
+        result = custom_evaluator.evaluate("What is 2+2?", "4", "4")
         assert result["overall_score"] >= 0.8
 
-    def test_wrong_prediction(self):
-        result = self.evaluator.evaluate("What is Python?", "A programming language.", "Cooking pasta is fun.")
+    def test_wrong_prediction(self, custom_evaluator):
+        result = custom_evaluator.evaluate("What is Python?", "A programming language.", "Cooking pasta is fun.")
         assert result["overall_score"] <= 0.5
 
-    def test_evaluate_batch_length(self):
-        res = self.evaluator.evaluate_batch(["Q1", "Q2"], ["R1", "R2"], ["P1", "P2"])
+    def test_evaluate_batch_length(self, custom_evaluator):
+        res = custom_evaluator.evaluate_batch(["Q1", "Q2"], ["R1", "R2"], ["P1", "P2"])
         assert len(res) == 2
 
-    def test_evaluate_batch_mismatch(self):
+    def test_evaluate_batch_mismatch(self, custom_evaluator):
         with pytest.raises(ValueError):
-            self.evaluator.evaluate_batch(["Q1"], ["R1"], ["P1", "P2"])
+            custom_evaluator.evaluate_batch(["Q1"], ["R1"], ["P1", "P2"])
 
 @pytest.mark.slow
 class TestRagasEvaluator:
