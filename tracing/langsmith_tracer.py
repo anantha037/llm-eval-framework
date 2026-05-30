@@ -14,13 +14,16 @@ class LangSmithTracer:
         print(f"LangSmith tracing active — project: {config.LANGCHAIN_PROJECT}")
 
     def start_run(self, run_name: str, metadata: dict = None) -> str:
+        import uuid
         try:
-            run = self.client.create_run(
+            run_id = uuid.uuid4()
+            self.client.create_run(
+                id=run_id,
                 name=run_name,
                 run_type="chain",
                 inputs=metadata or {}
             )
-            self.current_run_id = str(run.id)
+            self.current_run_id = str(run_id)
             return self.current_run_id
         except Exception as e:
             print(f"LangSmith start_run failed: {e}")
