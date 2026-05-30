@@ -32,6 +32,14 @@ Questions JSON → BenchmarkSuite → GroqProvider → [LLaMA 3.3 | LLaMA 3.1 | 
        Gradio Demo
 ```
 
+## Screenshots
+
+### Evaluation Dashboard (Plotly Dash)
+![Dashboard](assets/dashboard.png)
+
+### Live Model Comparison (Gradio)
+![Gradio Demo](assets/gradio_demo.png)
+
 ## Project Structure
 
 ```text
@@ -184,14 +192,14 @@ docker run -p 8000:8000 -p 8050:8050 -p 7860:7860 -e GROQ_API_KEY="your_key" -e 
 ## Key Metrics Explained
 
 - **ROUGE-1 / ROUGE-2 / ROUGE-L**: Measures precision/recall via lexical overlap. Evaluates exact unigrams, bigrams, and longest sequential continuous subsets (respectively) against a human truth-string.
-- **BERTScore**: Extracts embedded token vectors via language models (e.g., RoBERTa) and identifies semantic distance and contextual similarity, rewarding identical meaning rather than identical words.
+- **BERTScore**: Extracts embedded token vectors via language models (e.g., DistilBERT (distilbert-base-uncased)) and identifies semantic distance and contextual similarity, rewarding identical meaning rather than identical words.
 - **Answer Relevancy**: Verifies that the LLM response is not tangential and successfully targets the direct intent of the user's prompt.
 - **Faithfulness**: Validates that all factual claims generated in an LLM output are rigorously grounded in the provided contextual inputs.
 - **Context Precision**: Determines whether the provided search-context successfully surfaces the necessary information at the top of the returned results.
-- **Accuracy**: (LLM-as-a-judge) Grades factual precision on a rigid rubric scale from 0 to 100.
+- **Accuracy**: (LLM-as-a-judge) Grades factual precision on a rigid rubric scale from 0.0 to 1.0.
 - **Completeness**: Evaluates if edge-cases or implicit sub-questions from the original prompt were satisfactorily addressed.
 - **Clarity**: Subjectively determines syntax quality, paragraph flow, and legibility of output.
-- **Overall Score**: The compounded harmonic mean calculating absolute execution supremacy.
+- **Overall Score**: The arithmetic mean of Accuracy, Completeness, and Clarity scores from the LLM-as-judge evaluator. Ranges from 0.0 to 1.0 — higher is better.
 
 ## What I Learned
 
