@@ -1,0 +1,177 @@
+[
+  {
+    "id": "q01",
+    "question": "What is the primary function of the attention mechanism in Transformers?",
+    "reference_answer": "The attention mechanism allows the model to weigh the relevance of different words in an input sequence relative to a specific word. It computes a weighted sum of values, where the weights are determined by the query-key similarities. This enables the model to capture long-range dependencies effectively.",
+    "context": "In the Transformer architecture, self-attention relates different positions of a single sequence in order to compute a representation of the sequence. For each word, it generates a query, key, and value vector. The attention score is calculated by taking the dot product of the query with all keys, applying softmax, and multiplying by the value vectors.",
+    "category": "factual"
+  },
+  {
+    "id": "q02",
+    "question": "Which loss function is commonly used for binary classification tasks?",
+    "reference_answer": "Binary Cross-Entropy (BCE) loss is the standard loss function for binary classification. It measures the difference between the predicted probabilities and the actual binary labels. Minimizing BCE aligns with maximizing the likelihood of the training data under a Bernoulli distribution.",
+    "context": "When building neural networks for classification, the choice of loss function is critical. For multi-class problems, Categorical Cross-Entropy is used. For problems with exactly two mutually exclusive classes, Binary Cross-Entropy is preferred because it heavily penalizes confident but incorrect predictions.",
+    "category": "factual"
+  },
+  {
+    "id": "q03",
+    "question": "What port does a standard PostgreSQL database listen on by default?",
+    "reference_answer": "A standard PostgreSQL database listens on port 5432 by default. This is the official IANA registered port for PostgreSQL.",
+    "context": "When deploying databases via Docker, mapping the correct ports is essential for external access. MySQL typically listens on 3306, while Redis uses 6379. PostgreSQL uses 5432 out of the box unless reconfigured in the postgresql.conf file.",
+    "category": "factual"
+  },
+  {
+    "id": "q04",
+    "question": "Who developed the BERT model?",
+    "reference_answer": "The BERT model was developed by researchers at Google. It was introduced in a 2018 paper by Jacob Devlin and his colleagues.",
+    "context": "The field of NLP was revolutionized by the introduction of pre-trained language models. OpenAI released GPT, demonstrating the power of decoder-only architectures. Shortly after, Google AI researchers published BERT, which utilized a bidirectional encoder approach.",
+    "category": "factual"
+  },
+  {
+    "id": "q05",
+    "question": "What does RAG stand for in the context of Large Language Models?",
+    "reference_answer": "RAG stands for Retrieval-Augmented Generation. It is a technique that grounds an LLM's responses by retrieving relevant information from an external database and providing it as context.",
+    "context": "LLMs often suffer from hallucination and possess outdated knowledge. To mitigate this, developers use Retrieval-Augmented Generation (RAG). By hooking the model up to a vector database, it can fetch real-time, domain-specific documents before generating an answer.",
+    "category": "factual"
+  },
+  {
+    "id": "q06",
+    "question": "If a vector database returns low similarity scores for all retrieved chunks, what does this imply about the query?",
+    "reference_answer": "It implies that the query is likely out-of-domain or not covered by the indexed documents. The system lacks relevant context to answer the user's question. A fallback mechanism or a broader search strategy should be triggered.",
+    "context": "During semantic search, the user's query is converted into an embedding and compared against indexed document embeddings using cosine similarity. A high score (closer to 1) indicates strong semantic overlap. Consistently low scores across the top-k results suggest a mismatch between the query and the knowledge base.",
+    "category": "reasoning"
+  },
+  {
+    "id": "q07",
+    "question": "Why might a smaller learning rate lead to better final accuracy but require more epochs?",
+    "reference_answer": "A smaller learning rate takes tinier steps down the loss gradient, preventing the model from overshooting the optimal minimum. Because the steps are small, it requires more iterations (epochs) to traverse the same distance in the loss landscape. However, it can settle into a deeper, narrower minimum, yielding better final accuracy.",
+    "context": "Gradient descent relies on a hyperparameter called the learning rate to dictate step size. A very large learning rate can cause the loss to oscillate or even diverge. A small learning rate ensures stable convergence but severely increases the training time required to reach the minimum.",
+    "category": "reasoning"
+  },
+  {
+    "id": "q08",
+    "question": "In a microservices architecture, what happens if the authentication service goes down while a user tries to access a protected resource?",
+    "reference_answer": "The request will fail, typically resulting in an HTTP 401 Unauthorized or 503 Service Unavailable error. Because the resource service depends on the authentication service to validate the token, the dependency chain breaks. This highlights the need for resilient design patterns like caching or circuit breakers.",
+    "context": "Microservices are independently deployable but often communicate synchronously. If Service A calls Service B to fulfill a request, Service B becomes a single point of failure. If the auth service is offline, any downstream service attempting to validate an API key will hang or throw an error unless JWTs with offline verification are used.",
+    "category": "reasoning"
+  },
+  {
+    "id": "q09",
+    "question": "How does increasing the batch size affect the memory utilization on a GPU during fine-tuning?",
+    "reference_answer": "Increasing the batch size linearly increases the amount of VRAM required. More memory is needed to store the larger input tensors, intermediate activations, and gradients for the backward pass. If the memory exceeds the GPU's physical limit, an Out Of Memory (OOM) error will occur.",
+    "context": "When fine-tuning LLMs, practitioners must balance batch size and learning rate. A larger batch provides a more accurate estimate of the gradient, allowing for smoother convergence. However, every additional sequence added to the batch requires additional storage for activations computed during the forward pass.",
+    "category": "reasoning"
+  },
+  {
+    "id": "q10",
+    "question": "Why is precision a better metric than accuracy when evaluating a spam classifier?",
+    "reference_answer": "In spam classification, false positives (marking a crucial email as spam) are highly disruptive to the user. Precision specifically measures how many of the predicted spam emails were actually spam. Accuracy can be misleading if the dataset is imbalanced, whereas precision focuses strictly on the reliability of the positive predictions.",
+    "context": "Evaluation metrics must align with business objectives. Accuracy measures overall correctness but fails on imbalanced datasets. Recall measures the ability to find all positive instances, which is crucial for cancer detection. Precision measures the quality of positive predictions, which is vital when false alarms are costly.",
+    "category": "reasoning"
+  },
+  {
+    "id": "q11",
+    "question": "Summarize the purpose of MLflow.",
+    "reference_answer": "MLflow is an open-source platform designed to manage the end-to-end machine learning lifecycle. It tracks experiments, packages code into reproducible runs, and manages model deployment and registries.",
+    "context": "Managing ML workflows involves juggling hyperparameters, datasets, and model binaries. MLflow provides four primary components: Tracking for logging metrics, Projects for packaging code, Models for deploying in various environments, and the Model Registry for centralizing model versions.",
+    "category": "summarization"
+  },
+  {
+    "id": "q12",
+    "question": "Briefly summarize how gradient clipping stabilizes neural network training.",
+    "reference_answer": "Gradient clipping stabilizes training by capping the gradients at a maximum threshold. This prevents exploding gradients, a common issue in deep networks, ensuring that parameter updates remain manageable and do not cause numerical instability.",
+    "context": "During backpropagation in recurrent neural networks, repeated multiplication of weight matrices can cause gradients to grow exponentially, known as exploding gradients. Gradient clipping addresses this by scaling down the gradient vector if its norm exceeds a predefined threshold.",
+    "category": "summarization"
+  },
+  {
+    "id": "q13",
+    "question": "Provide a short summary of what Docker containers are.",
+    "reference_answer": "Docker containers are lightweight, standalone, and executable packages of software. They include everything needed to run an application, such as code, runtime, system tools, and libraries, ensuring consistency across different computing environments.",
+    "context": "The 'it works on my machine' problem has plagued software engineering for decades. Docker solves this by encapsulating applications in containers. Unlike virtual machines that require a full guest OS, containers share the host's OS kernel, making them highly efficient and fast to start.",
+    "category": "summarization"
+  },
+  {
+    "id": "q14",
+    "question": "Summarize the core idea behind LangChain.",
+    "reference_answer": "LangChain is a framework that simplifies building applications powered by large language models. It provides abstractions for chaining together different components like prompts, models, memory, and external tools to create complex reasoning agents.",
+    "context": "While raw LLM APIs are powerful, building real-world apps requires glue code. LangChain offers modular components (like prompt templates and output parsers) and 'chains' that link them. It also introduces 'agents' which allow LLMs to make decisions about which tools to use dynamically.",
+    "category": "summarization"
+  },
+  {
+    "id": "q15",
+    "question": "Summarize how BERTScore differs from ROUGE.",
+    "reference_answer": "While ROUGE measures exact lexical overlap (n-grams) between two texts, BERTScore computes semantic similarity using contextual embeddings from pre-trained language models. This allows BERTScore to recognize paraphrases that ROUGE would penalize.",
+    "context": "Evaluating generated text is challenging. ROUGE is a legacy metric that relies on counting matching n-grams, meaning 'large car' and 'big automobile' score poorly. BERTScore leverages contextual embeddings from models like RoBERTa to match words based on meaning rather than exact spelling.",
+    "category": "summarization"
+  },
+  {
+    "id": "q16",
+    "question": "Compare generative fine-tuning with prompt engineering.",
+    "reference_answer": "Fine-tuning permanently updates the model's internal weights using a curated dataset, requiring significant computational resources but allowing for deep behavioral changes. Prompt engineering modifies the input text to guide the model's behavior at inference time, which is fast and resource-cheap but limited by the context window.",
+    "context": "To adapt an LLM to a specific task, developers have two main paths. Prompt engineering involves crafting instructions and providing few-shot examples within the context window. Full fine-tuning involves running backpropagation on a dataset to alter the model's parameters, locking in the desired behavior.",
+    "category": "comparison"
+  },
+  {
+    "id": "q17",
+    "question": "What is the primary difference between a SQL database and a Vector database?",
+    "reference_answer": "SQL databases store structured data in relational tables and are queried using exact keyword or logical matches. Vector databases store high-dimensional embeddings and are queried using distance metrics (like cosine similarity) to find semantically similar concepts.",
+    "context": "Relational databases like PostgreSQL are optimized for structured queries and exact matches (e.g., WHERE user_id = 5). In contrast, systems like Pinecone or Qdrant are vector databases. They index dense vectors and perform Approximate Nearest Neighbor (ANN) searches to retrieve items based on semantic similarity.",
+    "category": "comparison"
+  },
+  {
+    "id": "q18",
+    "question": "Compare REST APIs to GraphQL.",
+    "reference_answer": "REST APIs expose multiple dedicated endpoints for different resources and often suffer from over-fetching or under-fetching data. GraphQL exposes a single endpoint and allows clients to precisely specify the shape of the data they need, improving efficiency at the cost of caching complexity.",
+    "context": "REST has been the standard for web APIs, utilizing HTTP verbs across specific URLs (/users, /posts). However, a client might need to hit three REST endpoints to load one page. GraphQL solves this by allowing the client to send a structured query to a single /graphql endpoint, receiving exactly the requested fields.",
+    "category": "comparison"
+  },
+  {
+    "id": "q19",
+    "question": "Compare ROUGE and BLEU scores.",
+    "reference_answer": "BLEU is precision-focused and heavily used in machine translation, measuring how many of the generated n-grams appear in the reference. ROUGE is recall-focused and popular in summarization, measuring how many of the reference n-grams are captured by the generated text.",
+    "context": "In NLP evaluation, automated metrics are essential. BLEU (Bilingual Evaluation Understudy) penalizes models for generating words not found in the reference translation. ROUGE (Recall-Oriented Understudy for Gisting Evaluation) checks if the key phrases from the human reference made it into the system's summary.",
+    "category": "comparison"
+  },
+  {
+    "id": "q20",
+    "question": "Compare PyTorch to TensorFlow.",
+    "reference_answer": "PyTorch uses dynamic computation graphs, making it highly intuitive for debugging and favored by the research community. TensorFlow traditionally used static graphs (though it adopted dynamic execution later) and offers a more robust ecosystem for production deployment and edge devices.",
+    "context": "The deep learning landscape is dominated by two frameworks. Facebook's PyTorch became the darling of researchers due to its pythonic nature and dynamic eager execution. Google's TensorFlow initially forced users to define static graphs before running them, but excelled in scalability, deployment via TF Serving, and mobile via TF Lite.",
+    "category": "comparison"
+  },
+  {
+    "id": "q21",
+    "question": "Define 'Overfitting' in machine learning.",
+    "reference_answer": "Overfitting occurs when a machine learning model learns the training data too well, including its noise and outliers. As a result, the model performs exceptionally on the training set but fails to generalize to unseen test data.",
+    "context": "A central challenge in machine learning is generalization. If a model has too much capacity (e.g., a massive neural network on a small dataset), it will memorize the examples. This phenomenon is called overfitting, and it is usually detected when training loss continues to drop while validation loss begins to rise.",
+    "category": "definition"
+  },
+  {
+    "id": "q22",
+    "question": "What is a 'Tensor'?",
+    "reference_answer": "A tensor is a mathematical object that generalizes scalars, vectors, and matrices to higher dimensions. In deep learning, it is the primary data structure used to represent data and weights within neural networks.",
+    "context": "Data in neural networks must be represented numerically. A 0-dimensional array is a scalar. A 1-dimensional array is a vector. A 2-dimensional array is a matrix. A tensor is the generalized n-dimensional container for these arrays, supported by libraries like PyTorch and NumPy.",
+    "category": "definition"
+  },
+  {
+    "id": "q23",
+    "question": "Define 'Quantization' in the context of LLMs.",
+    "reference_answer": "Quantization is a model compression technique that reduces the numerical precision of a model's weights and activations (e.g., from 32-bit floats to 8-bit or 4-bit integers). This significantly reduces memory usage and speeds up inference with minimal loss in accuracy.",
+    "context": "Large language models can be tens of gigabytes in size, making them difficult to run on consumer hardware. Quantization solves this by downcasting the FP32 weights into lower precision formats like INT8. Techniques like AWQ or GGUF allow massive models to fit into standard GPUs.",
+    "category": "definition"
+  },
+  {
+    "id": "q24",
+    "question": "What is a 'Hyperparameter'?",
+    "reference_answer": "A hyperparameter is a configuration variable whose value is set before the learning process begins, unlike regular parameters which are derived via training. Examples include the learning rate, batch size, and the number of hidden layers.",
+    "context": "When building a model, some values are learned from the data, such as neural network weights. However, the architect must choose the learning rate, the optimizer type, and the network depth prior to training. These external configurations are known as hyperparameters.",
+    "category": "definition"
+  },
+  {
+    "id": "q25",
+    "question": "Define 'Zero-shot learning'.",
+    "reference_answer": "Zero-shot learning is the ability of a machine learning model to correctly perform a task or classify an object it has never explicitly been trained on, relying only on a prompt or description.",
+    "context": "Traditional models require thousands of labeled examples to learn a new classification task. With the advent of massive language models, a new paradigm emerged. By simply describing the task in the prompt, a model can successfully categorize text or translate languages without a single fine-tuning example, demonstrating zero-shot learning.",
+    "category": "definition"
+  }
+]
