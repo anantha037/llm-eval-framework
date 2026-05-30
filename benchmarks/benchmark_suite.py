@@ -11,15 +11,23 @@ from evaluators.ragas_evaluator import RagasEvaluator
 from evaluators.custom_evaluator import CustomEvaluator
 from database.results_db import ResultsDB
 from tracing.langsmith_tracer import LangSmithTracer
+from tracing.mlflow_tracker import MLflowTracker
 
 class BenchmarkSuite:
-    def __init__(self, use_tracing: bool = True):
+    def __init__(self, use_tracing: bool = True, use_mlflow: bool = True):
         self.tracer = None
         if use_tracing:
             try:
                 self.tracer = LangSmithTracer()
             except Exception as e:
                 print(f"Failed to initialize LangSmithTracer: {e}")
+                
+        self.mlflow_tracker = None
+        if use_mlflow:
+            try:
+                self.mlflow_tracker = MLflowTracker()
+            except Exception as e:
+                print(f"Failed to initialize MLflowTracker: {e}")
                 
         self.provider = GroqProvider(tracer=self.tracer)
         self.rouge = RougeEvaluator()
@@ -114,6 +122,31 @@ class BenchmarkSuite:
                 self.tracer.end_run(outputs={"total_rows": len(questions_to_run) * len(config.GROQ_MODELS)})
             except Exception as e:
                 print(f"Tracer end_run failed: {e}")
+                
+        if self.mlflow_tracker:
+            try:
+                self.mlflow_tracker.start_run(
+                    run_name=f"benchmark-{run_id[:8]}", 
+                    params={"question_count": len(questions_to_run), "models": str(config.GROQ_MODELS), "run_id": run_id}
+                )
+                
+                summary_df = self.get_summary(run_id)
+                self.mlflow_tracker.log_model_comparison(summary_df)
+                
+                full_results_df = self.db.get_results_by_run(run_id)
+                self.mlflow_tracker.log_artifact_dataframe(full_results_df, filename=f"results_{run_id[:8]}")
+                
+                if not summary_df.empty:
+                    agg_metrics = {
+                        "mean_rouge1_f1": summary_df["rouge1_f1"].mean(),
+                        "mean_bertscore_f1": summary_df["bertscore_f1"].mean(),
+                        "mean_overall_score": summary_df["overall_score"].mean()
+                    }
+                    self.mlflow_tracker.log_metrics(agg_metrics)
+                    
+                self.mlflow_tracker.end_run()
+            except Exception as e:
+                print(f"MLflow tracking failed: {e}")
                 
         return run_id
 
